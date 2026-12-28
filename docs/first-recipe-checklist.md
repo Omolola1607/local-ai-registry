@@ -106,8 +106,8 @@ Run `python3 lab/lab.py check` from the repository root to validate the recipe f
 | `expected a key=value setting` | A `--set` argument is missing `=`. | Use `--set key=value`, such as `--set ctx=262144`. |
 | `<key> is not a setting of <profile>` | The setting is not defined in the selected profile's defaults. | Inspect `registry/engines/<profile>.json` and use a supported setting. |
 | `weights must be <repo>@<40-hex revision>` | The command's weights argument is not pinned to a full revision. | Supply the repository and full 40-character lowercase hexadecimal revision. |
-| `... KV tokens ... needs at least 131072` | The setup is above the project's 8 GB threshold but its KV cache is below the 131,072-token floor. | Review the context (`ctx`) and sequence (`seqs`) settings. The command reports the values; do not guess or change them without checking the profile and hardware. |
-| `... bytes` | The recipe file is over the 1,024-byte limit. | Keep the recipe compact. Full run evidence belongs in `lab/runs/`, not in the recipe JSON. |
+| `<N> KV tokens on <N> GB: a setup over 8 GB needs at least 131072 (raise ctx or seqs)` | The setup has fewer than 131,072 KV tokens even though it uses more than 8 GB of GPU memory. | Increase `ctx` or `seqs` after checking the engine profile and available GPU memory. The checker reports the actual token and memory values. |
+| `<N> bytes` | The recipe file's actual size is shown, and it exceeds the 1,024-byte maximum. | Keep the recipe JSON compact. Full run evidence belongs in `lab/runs/`, not in the recipe file. |
 
 Some validation rules depend on the proof type. For example, a reported proof must name its source, while a legacy proof is checked against the older load-and-chat requirement. Do not copy an error message into a guide or issue comment unless it matches the current source.
 
